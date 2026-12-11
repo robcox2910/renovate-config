@@ -1,0 +1,35 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Rob's shared Renovate settings. Every repo's renovate.json just says: {\"extends\": [\"github>robcox2910/renovate-config\"]}",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/London",
+  "schedule": ["before 7am on monday"],
+  "dependencyDashboard": true,
+  "pre-commit": { "enabled": true },
+  "platformAutomerge": true,
+  "packageRules": [
+    {
+      "description": "Routine updates merge themselves once CI passes",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "lockFileMaintenance"],
+      "automerge": true
+    },
+    {
+      "description": "Major versions wait for Rob",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["major-update"]
+    },
+    {
+      "description": "One PR for all GitHub Actions bumps",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "One PR for all pre-commit hook bumps",
+      "matchManagers": ["pre-commit"],
+      "groupName": "pre-commit hooks"
+    }
+  ],
+  "lockFileMaintenance": { "enabled": true, "schedule": ["before 7am on the first day of the month"] },
+  "vulnerabilityAlerts": { "enabled": true, "schedule": ["at any time"] }
+}
