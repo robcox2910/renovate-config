@@ -9,7 +9,11 @@ repo updates its dependencies the same way. Each repo has a `renovate.json` that
 
 What `default.json` does:
 
-- Checks every Monday before 7am (UK time); security fixes go out at any time.
+- Checks every Saturday before 9am (UK time); security fixes go out at any time.
+- A new release has to be 3 days old before it's proposed, so a broken release is usually pulled
+  or fixed before it reaches any repo.
+- GitHub Actions are pinned to exact commits (the version stays in a comment), so a re-tagged
+  action can't change what CI runs.
 - **Minor and patch updates merge themselves** once the repo's CI passes. Major versions open a PR
   labelled `major-update` and wait for a person.
 - GitHub Actions bumps arrive as one PR, and pre-commit hook bumps as another (pre-commit support
