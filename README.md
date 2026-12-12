@@ -9,7 +9,7 @@ repo updates its dependencies the same way. Each repo has a `renovate.json` that
 
 What `default.json` does:
 
-- Checks every Saturday before 9am (UK time); security fixes go out at any time.
+- Opens update PRs at the weekend (any time Saturday or Sunday, UK time), so the free hosted Renovate's queue has two days to reach each repo; security fixes go out at any time.
 - A new release has to be 3 days old before it's proposed, so a broken release is usually pulled
   or fixed before it reaches any repo.
 - GitHub Actions are pinned to exact commits (the version stays in a comment), so a re-tagged
