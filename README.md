@@ -13,7 +13,7 @@ What `default.json` does:
 - A new release has to be 3 days old before it's proposed, so a broken release is usually pulled
   or fixed before it reaches any repo.
 - GitHub Actions are pinned to exact commits (the version stays in a comment), so a re-tagged
-  action can't change what CI runs.
+  action can't change what CI runs. The PR that first adds those pins merges itself once CI passes.
 - **Minor and patch updates merge themselves** once the repo's CI passes. Major versions open a PR
   labelled `major-update` and wait for a person.
 - GitHub Actions bumps arrive as one PR, and pre-commit hook bumps as another (pre-commit support

@@ -23,10 +23,18 @@
         "minor",
         "patch",
         "pin",
+        "pinDigest",
         "digest",
         "lockFileMaintenance"
       ],
       "automerge": true
+    },
+    {
+      "description": "Pinning an Action to the commit it already uses isn't a new release, so there is no release age to wait for",
+      "matchUpdateTypes": [
+        "pinDigest"
+      ],
+      "minimumReleaseAge": null
     },
     {
       "description": "Major versions wait for Rob",
